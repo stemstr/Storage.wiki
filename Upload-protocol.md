@@ -10,16 +10,18 @@ This document describes each step of the protocol.
 
 Endpoint
 ```
-GET /upload/quote
+POST /upload/quote
 ```
 
-Query Params
+Request body (application/json)
 
 | key | description | required |
 | --- | ----------- | -------- |
 | `pk` | nostr pubkey in hex format | yes |
 | `size` | size in bytes of upload file | yes |
 | `sum` | sha256 sum of upload file | yes |
+| `desc` | user defined description | no |
+| `tags` | user defined array of tags | no |
 
 Response (application/json)
 
@@ -41,16 +43,6 @@ Response (application/json)
   },
   "invoice": ""
 }
-```
-
-Example curl
-
-```
-pk="000005f8bc46b589ace6db0c6f7cf8b1b88dc55595886976e53bbd91423e267e"
-size="790532"
-sum="3c0c16658daf658505038897d813caf223d88de541736e30524d877c57a6e687"
-
-curl "${HOST}/upload/quote?pk=${pk}&size=${size}&sum=${sum}"
 ```
 
 ### 3. Upload the sample
