@@ -50,6 +50,9 @@ Response (application/json)
 }
 ```
 
+- If an invoice is present the client must pay
+- The client must then sign the event, set the `id` and `sig` fields, and finally base64 encoding the event
+
 ### 3. Upload the sample
 
 Endpoint
